@@ -1,0 +1,183 @@
+.container {
+    min-height: 100vh;
+    background: #f8fcff;
+    padding: 40px 20px;
+}
+
+.loading {
+    text-align: center;
+    padding: 60px;
+    color: #4facfe;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.formCard {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(79, 172, 254, 0.08);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e8f4f8;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: #1a202c;
+    font-weight: 700;
+}
+
+.btnBack {
+    padding: 10px 20px;
+    background: #f8fcff;
+    color: #4facfe;
+    border: 2px solid #e8f4f8;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btnBack:hover {
+    background: #e8f4f8;
+    border-color: #4facfe;
+}
+
+.formGroup {
+    margin-bottom: 24px;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.hint {
+    font-weight: 400;
+    color: #718096;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e8f4f8;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    background: #f8fcff;
+    font-family: inherit;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    outline: none;
+    border-color: #4facfe;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+}
+
+.formGroup input:disabled {
+    background: #f0f0f0;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.formGroup textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.warning {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #f59e0b;
+    font-weight: 500;
+}
+
+.charCount {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #718096;
+    text-align: right;
+}
+
+.errorMessage {
+    background: #fff5f5;
+    color: #e53e3e;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border: 1px solid #feb2b2;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e8f4f8;
+}
+
+.btnSecondary {
+    padding: 14px 28px;
+    background: white;
+    color: #718096;
+    border: 2px solid #e8f4f8;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btnSecondary:hover {
+    background: #f8fcff;
+    border-color: #4facfe;
+    color: #4facfe;
+}
+
+.btnPrimary {
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.btnPrimary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+}
+
+.btnPrimary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}

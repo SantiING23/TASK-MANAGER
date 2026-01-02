@@ -1,0 +1,145 @@
+.loginContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #212121;
+    padding: 20px;
+    margin: 0;
+}
+
+.loginCard {
+    background: #2f2f2f;
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid #424242;
+}
+
+.loginCard h1 {
+    margin: 0 0 2.5rem 0;
+    font-size: 2rem;
+    color: #ececec;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+    background: #212121;
+    padding: 6px;
+    border-radius: 10px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #8e8e8e;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab:hover {
+    color: #ececec;
+}
+
+.activeTab {
+    background: #424242;
+    color: white;
+}
+
+/* Form */
+.formGroup {
+    margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #8e8e8e;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.formGroup input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #424242;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    background: #383838;
+    color: #ececec;
+}
+
+.formGroup input:focus {
+    outline: none;
+    border-color: #676767;
+    background: #404040;
+}
+
+.hint {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: #676767;
+}
+
+/* Messages */
+.errorMessage {
+    background: #442726;
+    color: #f87171;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    border: 1px solid #7f1d1d;
+}
+
+.successMessage {
+    background: rgba(52, 211, 153, 0.1);
+    color: #34d399;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+/* Button */
+.btnPrimary {
+    width: 100%;
+    padding: 1rem;
+    background: #ececec;
+    color: #212121;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btnPrimary:hover:not(:disabled) {
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btnPrimary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
