@@ -6,7 +6,7 @@ import ProjectForm from './pages/ProjectForm';
 import Control from './pages/Control';
 import './App.css';
 
-// Protected Route Component
+
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
 
@@ -17,7 +17,7 @@ const ProtectedRoute = ({ children }) => {
   return isAuthenticated ? children : <Navigate to="/login" />;
 };
 
-// Public Route Component (redirect if already authenticated)
+
 const PublicRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
 
@@ -31,7 +31,6 @@ const PublicRoute = ({ children }) => {
 function AppRoutes() {
   return (
     <Routes>
-      {/* Public Routes */}
       <Route
         path="/login"
         element={
@@ -41,7 +40,7 @@ function AppRoutes() {
         }
       />
 
-      {/* Protected Routes */}
+
       <Route
         path="/dashboard"
         element={
@@ -75,7 +74,7 @@ function AppRoutes() {
         }
       />
 
-      {/* Default Routes */}
+
       <Route path="/" element={<Navigate to="/login" />} />
       <Route path="*" element={<Navigate to="/dashboard" />} />
     </Routes>

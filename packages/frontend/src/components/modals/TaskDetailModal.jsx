@@ -4,7 +4,6 @@ import DateRangeIcon from '@mui/icons-material/DateRange';
 const TaskDetailModal = ({ isOpen, onClose, task, getStatusLabel, members = [] }) => {
     if (!isOpen || !task) return null;
 
-    // Use == for loose equality since IDs might be string vs number
     const assignedUser = members.find(m => m.id == task.assignedUserId);
 
     return (

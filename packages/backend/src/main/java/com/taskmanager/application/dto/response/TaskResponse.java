@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class TaskResponse {
     private Long id;
-    private String taskId; // PROY-001
+    private String taskId; // solicitud de el id deppendindo el project : PROY-001
     private String title;
     private String description;
     private TaskPriority priority;

@@ -28,7 +28,7 @@ const Control = () => {
 
     const [activeView, setActiveView] = useState('kanban');
 
-    // DATA
+    // toso acerca de infomaciom
     const [company, setCompany] = useState(location.state?.company || null);
     const [projects, setProjects] = useState([]);
     const [selectedProject, setSelectedProject] = useState(null);
@@ -37,14 +37,14 @@ const Control = () => {
     const [draggedTask, setDraggedTask] = useState(null);
     const [isProjectsExpanded, setIsProjectsExpanded] = useState(true);
 
-    // MODALS
+    // todo acerca de los componentes
     const [showProjectModal, setShowProjectModal] = useState(false);
     const [showTaskModal, setShowTaskModal] = useState(false);
     const [showCodeModal, setShowCodeModal] = useState(false);
     const [selectedTask, setSelectedTask] = useState(null);
     const [taskToEdit, setTaskToEdit] = useState(null);
     const [taskToDelete, setTaskToDelete] = useState(null);
-    const [activeMenu, setActiveMenu] = useState(null); // ID of the task with open menu
+    const [activeMenu, setActiveMenu] = useState(null);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [members, setMembers] = useState([]);
     const [toast, setToast] = useState(null);
@@ -63,7 +63,7 @@ const Control = () => {
         navigate('/login');
     };
 
-    /* ================= EFFECTS ================= */
+
 
     useEffect(() => {
         if (companyId) {
@@ -79,9 +79,9 @@ const Control = () => {
         if (!user) return;
         
         const interval = setInterval(() => {
-            console.log('Polling notifications...');
+
             loadNotifications(true); 
-        }, 5000); // Cada 5 segundos para feedback inmediato
+        }, 5000); // Cada 5 segundos tiempo perfecto
 
         return () => clearInterval(interval);
     }, [user]);
@@ -91,7 +91,7 @@ const Control = () => {
             const data = await userService.getMembersByCompany(companyId);
             setMembers(data);
         } catch (err) {
-            console.error('Error loading members:', err);
+
         }
     };
 
@@ -112,7 +112,7 @@ const Control = () => {
             const data = await companyService.getById(companyId);
             setCompany(data);
         } catch (e) {
-            console.error('Error loading company:', e);
+
         }
     };
 
@@ -124,7 +124,7 @@ const Control = () => {
                 setSelectedProject(data[0]);
             }
         } catch (e) {
-            console.error(e);
+
         }
     };
 
@@ -138,13 +138,13 @@ const Control = () => {
             const data = await notificationService.getByUser(user.id);
             const unreadCount = data.filter(n => !n.read).length;
             
-            console.log(`Notifications loaded. Unread: ${unreadCount}, Prev: ${lastNotifCountRef.current}`);
+
 
             // Si es polling y hay más notificaciones no leídas que antes, mostrar toast
             if (isPolling && unreadCount > lastNotifCountRef.current) {
                 const latest = data[0];
                 if (latest && !latest.read) {
-                    console.log('Showing toast for new notification:', latest.title);
+
                     showToast(latest);
                 }
             }
@@ -152,7 +152,7 @@ const Control = () => {
             setNotifications(data);
             lastNotifCountRef.current = unreadCount;
         } catch (e) {
-            console.error('Error loading notifications:', e);
+
         }
     };
 
@@ -165,9 +165,9 @@ const Control = () => {
         try {
             await companyService.approveRequest(requestId);
             loadNotifications();
-            loadMembers(); // 🔥 REFRESH MEMBERS LIST TOO
+            loadMembers(); //refreco para los miembros de la companu
         } catch (e) {
-            console.error('Error approving request:', e);
+
             alert('Error al aprobar la solicitud');
         }
     };
@@ -177,7 +177,7 @@ const Control = () => {
             await companyService.rejectRequest(requestId);
             loadNotifications();
         } catch (e) {
-            console.error('Error rejecting request:', e);
+
             alert('Error al rechazar la solicitud');
         }
     };
@@ -187,7 +187,7 @@ const Control = () => {
             await notificationService.delete(notifId);
             loadNotifications();
         } catch (e) {
-            console.error('Error deleting notification:', e);
+
         }
     };
 
@@ -196,7 +196,7 @@ const Control = () => {
             await notificationService.markAsRead(notifId);
             setNotifications(prev => prev.map(n => n.id === notifId ? { ...n, read: true } : n));
         } catch (e) {
-            console.error('Error marking notification as read:', e);
+
         }
     };
 
@@ -209,7 +209,7 @@ const Control = () => {
             await userService.removeMember(companyId, cleanId);
             setMembers(members.filter(m => String(m.id) !== String(cleanId)));
         } catch (err) {
-            console.error('Error removing member:', err);
+
             alert('Error al eliminar el miembro. Revisa la consola para más detalles.');
         }
     };
@@ -224,7 +224,7 @@ const Control = () => {
                 setSelectedProject(null);
             }
         } catch (err) {
-            console.error('Error deleting project:', err);
+
             alert('Error al eliminar el proyecto');
         }
     };
@@ -237,7 +237,7 @@ const Control = () => {
             setShowProjectModal(false);
             loadProjects();
         } catch (err) {
-            console.error(err);
+
             alert('Error al crear proyecto');
         }
     };
@@ -260,7 +260,7 @@ const Control = () => {
             setShowTaskModal(false);
             loadTasks(selectedProject.id);
         } catch (error) {
-            console.error(error.response?.data || error);
+
             alert('Error al crear la tarea. Verifica que el servidor esté encendido.');
         }
     };
@@ -276,7 +276,7 @@ const Control = () => {
             setTaskToEdit(null);
             loadTasks(selectedProject.id);
         } catch (err) {
-            console.error(err);
+
             alert('Error al actualizar la tarea');
         }
     };
@@ -288,7 +288,7 @@ const Control = () => {
             setTaskToDelete(null);
             loadTasks(selectedProject.id);
         } catch (err) {
-            console.error(err);
+
             alert('Error al eliminar la tarea');
         }
     };
@@ -329,7 +329,6 @@ const Control = () => {
         try {
             await taskService.updateStatus(draggedTask.id, newStatus);
         } catch (error) {
-            console.error('Error al actualizar estado:', error);
             // Recargar tareas si hay error
             loadTasks(selectedProject.id);
         }
@@ -347,12 +346,8 @@ const Control = () => {
         return labels[status] || status;
     };
 
-    /* ================= RENDER ================= */
-
     return (
         <div className={styles.controlContainer}>
-
-            {/* ================= SIDEBAR ================= */}
             <aside className={`${styles.sidebar} ${isSidebarCollapsed ? styles.collapsedSidebar : ''}`}>
                 <div className={styles.sidebarHeader}>
                     {!isSidebarCollapsed && (
@@ -489,7 +484,6 @@ const Control = () => {
                 </div>
             </aside>
 
-            {/* ================= MAIN ================= */}
             <main className={styles.mainContent}>
                 {activeView === 'kanban' && selectedProject && (
                     <>
@@ -700,7 +694,7 @@ const Control = () => {
                 )}
             </main>
 
-            {/* ================= MODALS ================= */}
+
             
             <ProjectModal 
                 isOpen={showProjectModal}

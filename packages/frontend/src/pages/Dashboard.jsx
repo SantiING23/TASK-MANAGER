@@ -18,7 +18,7 @@ const Dashboard = () => {
         }
     }, [user, navigate]);
     
-    // Modal states
+
     const [showJoinModal, setShowJoinModal] = useState(false);
     const [showCreateModal, setShowCreateModal] = useState(false);
     

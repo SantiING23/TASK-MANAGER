@@ -39,7 +39,7 @@ public class JoinRequestService {
         
         JoinRequest savedRequest = joinRequestRepository.save(request);
 
-        // Notify Admins
+        // notificacion de los admins
         List<User> admins = userService.getAdminsByCompany(company.getId());
         for (User admin : admins) {
             notificationService.createNotification(
@@ -65,7 +65,7 @@ public class JoinRequestService {
         request.setStatus(RequestStatus.APPROVED);
         joinRequestRepository.save(request);
 
-        // Update user company
+        // actualizacion compañia
         User user = request.getUser();
         user.setCompany(request.getCompany());
         userRepository.save(user);

@@ -26,7 +26,6 @@
     color: #ececec;
 }
 
-/* Custom scrollbar for modal */
 .modalContent::-webkit-scrollbar {
     width: 6px;
 }

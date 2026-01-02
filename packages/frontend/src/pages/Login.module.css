@@ -27,7 +27,6 @@
     letter-spacing: -0.02em;
 }
 
-/* Tabs */
 .tabs {
     display: flex;
     gap: 8px;
@@ -59,7 +58,6 @@
     color: white;
 }
 
-/* Form */
 .formGroup {
     margin-bottom: 1.5rem;
 }
@@ -99,7 +97,7 @@
     color: #676767;
 }
 
-/* Messages */
+
 .errorMessage {
     background: #442726;
     color: #f87171;
@@ -120,7 +118,7 @@
     border: 1px solid rgba(52, 211, 153, 0.2);
 }
 
-/* Button */
+
 .btnPrimary {
     width: 100%;
     padding: 1rem;

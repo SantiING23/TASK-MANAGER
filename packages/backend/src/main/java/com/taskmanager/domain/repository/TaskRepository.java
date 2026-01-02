@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,12 +16,16 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     
     @Query("SELECT MAX(t.taskId) FROM Task t WHERE t.project = :project")
     Optional<String> findMaxTaskIdByProject(@Param("project") Project project);
-    
-    // Métodos que ya tienes (si no los tienes, agrégalos)
     List<Task> findByProjectId(Long projectId);
-    
-    // AGREGAR ESTOS MÉTODOS NUEVOS:
     List<Task> findByAssignedUserId(Long userId);
     List<Task> findByProjectIdAndAssignedUserId(Long projectId, Long userId);
     long countByProject(Project project);
+    
+    @Query("SELECT t FROM Task t WHERE t.dueDate IS NOT NULL " +
+           "AND t.dueDate <= :threshold " +
+           "AND t.dueDate > :now " +
+           "AND t.status != com.taskmanager.domain.enums.TaskStatus.DONE " +
+           "AND t.priority != com.taskmanager.domain.enums.TaskPriority.ALTA")
+    List<Task> findTasksNeedingPriorityUpdate(@Param("now") LocalDateTime now, 
+                                              @Param("threshold") LocalDateTime threshold);
 }

@@ -28,9 +28,9 @@ public class AuthController {
         
         jakarta.servlet.http.Cookie cookie = new jakarta.servlet.http.Cookie("jwt", loginResponse.getToken());
         cookie.setHttpOnly(true);
-        cookie.setSecure(false); // Set to true in production with HTTPS
+        cookie.setSecure(false);
         cookie.setPath("/");
-        cookie.setMaxAge(86400); // 1 day
+        cookie.setMaxAge(86400);
         response.addCookie(cookie);
         
         return ResponseEntity.ok(loginResponse);
@@ -38,13 +38,10 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
-        log.info("Register attempt for email: {} with name: {}", request.getEmail(), request.getName());
         try {
             UserResponse response = userService.createUser(request);
-            log.info("User registered successfully: {}", response.getEmail());
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (Exception e) {
-            log.error("Error registering user: {}", e.getMessage(), e);
             throw e;
         }
     }

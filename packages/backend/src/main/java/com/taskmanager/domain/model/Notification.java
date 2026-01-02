@@ -33,7 +33,7 @@ public class Notification {
     private NotificationType type;
 
     @Column(name = "related_id")
-    private Long relatedId; // taskId or requestId
+    private Long relatedId;
 
     @Column(name = "is_read", nullable = false)
     private boolean read = false;

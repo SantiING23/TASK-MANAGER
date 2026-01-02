@@ -61,7 +61,7 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         
         user.setCompany(null);
-        user.setRole("MIEMBRO"); // Reset to default role
+        user.setRole("MIEMBRO");
         userRepository.save(user);
     }
 

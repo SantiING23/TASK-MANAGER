@@ -7,8 +7,6 @@
     /* ChatGPT main area gray */
     color: #ececec;
 }
-
-/* Sidebar */
 .sidebar {
     width: 260px;
     background: #171717;
@@ -205,7 +203,7 @@
     color: white;
 }
 
-/* Explorer tree takes over legacy projectsList */
+
 
 .sidebarFooter {
     padding: 1rem;
@@ -286,7 +284,7 @@
     font-weight: 700;
 }
 
-/* Collapsed Icons */
+
 .collapsedIcons {
     display: flex;
     flex-direction: column;
@@ -424,10 +422,9 @@
     flex: 1;
     padding: 1rem 0;
     overflow-y: auto;
-    /* Allow middle section to scroll */
+
 }
 
-/* Scrollbar styles for dark theme */
 .navSection::-webkit-scrollbar {
     width: 6px;
 }
@@ -464,7 +461,7 @@
     flex-direction: column;
     height: 100%;
     border-right: 1px solid #2f2f2f;
-    /* ClickUp style vertical lines */
+
 }
 
 .column:last-child {
@@ -572,7 +569,7 @@
     font-size: 1.25rem;
 }
 
-/* Badges and Actions */
+
 .taskHeader {
     display: flex;
     justify-content: space-between;
@@ -717,7 +714,7 @@
 
 .typeTask .sideIndicator {
     background: #7b68ee;
-    /* ClickUp Purple-ish */
+
 }
 
 .typeJoin .sideIndicator {
@@ -893,7 +890,7 @@
     font-weight: 400;
 }
 
-/* Toasts */
+
 .toastContainer {
     position: fixed;
     bottom: 24px;
@@ -1010,7 +1007,7 @@
     margin-top: 1rem;
 }
 
-/* Sidebar Footer Adjustments */
+
 .sidebarFooter {
     padding: 1rem;
     border-top: 1px solid #374151;
@@ -1093,5 +1090,3 @@
     justify-content: flex-end;
     gap: 1rem;
 }
-
-/* Reusing form styles from Dashboard implicitly or by duplication for safety */

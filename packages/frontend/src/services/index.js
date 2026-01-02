@@ -1,13 +1,12 @@
 import apiClient from './api';
 
-// Auth Services
 export const authService = {
     login: async (email, password) => {
         const response = await apiClient.post('/auth/login', { email, password });
         return response.data;
     },
 
-    // ⭐ NUEVO: Servicio de registro
+    //registro
     register: async (userData) => {
         const response = await apiClient.post('/auth/register', userData);
         return response.data;
@@ -27,7 +26,7 @@ export const authService = {
     },
 };
 
-// Company Services
+// servicios de las compañias
 export const companyService = {
     create: async (companyData) => {
         const response = await apiClient.post('/companies', companyData);
@@ -63,7 +62,7 @@ export const companyService = {
     }
 };
 
-// User Services (operaciones autenticadas)
+// services de los usuarios
 export const userService = {
     getAll: async () => {
         const response = await apiClient.get('/users');
@@ -99,7 +98,7 @@ export const userService = {
     }
 };
 
-// Project Services
+// service de projectos
 export const projectService = {
     getAll: async () => {
         const response = await apiClient.get('/projects');
@@ -137,7 +136,7 @@ export const projectService = {
 };
 
 
-// Task Services
+// servicios tareas
 export const taskService = {
     getAll: async (filters = {}) => {
         const params = new URLSearchParams();
@@ -175,7 +174,7 @@ export const taskService = {
     },
 };
 
-// Notification Services
+// servicios de notificaiones
 export const notificationService = {
     getByUser: async (userId) => {
         const response = await apiClient.get(`/notifications/user/${userId}`);

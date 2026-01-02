@@ -20,7 +20,7 @@ public class Task {
     private Long id;
 
     @Column(name = "task_id", nullable = false, unique = true, length = 20)
-    private String taskId; // e.g. "PROY-001"
+    private String taskId;
 
     @Column(nullable = false, length = 100)
     private String title;

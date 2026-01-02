@@ -30,7 +30,7 @@ const BoardView = () => {
       setBoard(boardData);
       setUsers(usersData);
       
-      // Cargar tareas del proyecto
+      // Cargar las  tareas del proyecto
       if (boardData.projectId) {
         const tasksData = await taskService.getAll({ projectId: boardData.projectId });
         setTasks(tasksData);

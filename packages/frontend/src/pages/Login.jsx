@@ -117,7 +117,7 @@ const Login = () => {
           </button>
         </div>
 
-        {/* Login Form */}
+
         {activeTab === 'login' && (
           <form onSubmit={handleLoginSubmit}>
             <div className={styles.formGroup}>
@@ -154,7 +154,7 @@ const Login = () => {
           </form>
         )}
 
-        {/* Register Form */}
+
         {activeTab === 'register' && (
           <form onSubmit={handleRegisterSubmit}>
             <div className={styles.formGroup}>

@@ -1,21 +1,27 @@
 package com.taskmanager.application.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.taskmanager.application.dto.request.CreateTaskRequest;
 import com.taskmanager.application.dto.response.TaskResponse;
 import com.taskmanager.domain.enums.NotificationType;
 import com.taskmanager.domain.enums.TaskPriority;
 import com.taskmanager.domain.enums.TaskStatus;
-import com.taskmanager.domain.model.*;
+import com.taskmanager.domain.model.Project;
+import com.taskmanager.domain.model.Task;
+import com.taskmanager.domain.model.User;
 import com.taskmanager.domain.repository.ProjectRepository;
 import com.taskmanager.domain.repository.TaskRepository;
 import com.taskmanager.domain.repository.UserRepository;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -39,8 +45,7 @@ public class TaskService {
         task.setPriority(request.getPriority() != null ? request.getPriority() : TaskPriority.MEDIA);
         task.setDueDate(request.getDueDate());
 
-        // 🔄 SINCRONIZACIÓN DE SEGURIDAD AGRESIVA:
-        // Buscamos siempre el ID más alto existente para asegurar que el contador no choque.
+        // toca buscar  siempre el ID más alto existente para asegurar que el contador no choque.
         taskRepository.findMaxTaskIdByProject(project).ifPresent(maxId -> {
             try {
                 String[] parts = maxId.split("-");
@@ -59,7 +64,7 @@ public class TaskService {
         project.setTaskCounter(project.getTaskCounter() + 1);
         projectRepository.save(project);
 
-        // Generar taskId usando el contador del proyecto
+        // Generar taskId usando el contador del proyecto (punto d epeticion)
         String taskId = String.format("%s-%03d", project.getKey(), project.getTaskCounter());
         task.setTaskId(taskId);
 
@@ -80,6 +85,10 @@ public class TaskService {
         }
 
         Task savedTask = taskRepository.save(task);
+        
+        // Verificar si la prioridad debe actualizarse automáticamente
+        checkAndUpdateTaskPriority(savedTask);
+        
         log.info("Task created: {} - {}", savedTask.getTaskId(), savedTask.getTitle());
 
         return mapToResponse(savedTask);
@@ -130,8 +139,7 @@ public class TaskService {
         if (request.getAssignedUserId() != null) {
             User user = userRepository.findById(request.getAssignedUserId())
                     .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
-            
-            // If the assignee changed, send a notification
+
             if (task.getAssignedUser() == null || !task.getAssignedUser().getId().equals(user.getId())) {
                 notificationService.createNotification(
                     user,
@@ -144,15 +152,17 @@ public class TaskService {
             task.setAssignedUser(user);
         }
 
-        // Project is typically not changed via updateTask, but ensure it's valid if provided
         if (request.getProjectId() != null && !request.getProjectId().equals(task.getProject().getId())) {
-            log.warn("Attempt to change project ID of task {} from {} to {}", id, task.getProject().getId(), request.getProjectId());
             Project newProject = projectRepository.findById(request.getProjectId())
                     .orElseThrow(() -> new RuntimeException("Nuevo proyecto no encontrado"));
             task.setProject(newProject);
         }
 
         Task updatedTask = taskRepository.save(task);
+        
+
+        checkAndUpdateTaskPriority(updatedTask);
+        
         return mapToResponse(updatedTask);
     }
 
@@ -164,7 +174,7 @@ public class TaskService {
         task.setStatus(status);
         Task updatedTask = taskRepository.save(task);
 
-        log.info("Task {} status updated to {}", taskId, status);
+        log.info("Task {} estado acutalizado: {}", taskId, status);
         return mapToResponse(updatedTask);
     }
 
@@ -174,10 +184,62 @@ public class TaskService {
             throw new RuntimeException("Tarea no encontrada");
         }
         taskRepository.deleteById(id);
-        log.info("Task deleted: {}", id);
+        log.info("TArea eliminada {}", id);
     }
 
-    // ===== MÉTODOS AUXILIARES =====
+
+    @Scheduled(fixedRate = 3600000)
+    @Transactional
+    public void updatePriorityForUpcomingTasks() {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime threshold = now.plusHours(24);
+        
+        List<Task> tasksToUpdate = taskRepository.findTasksNeedingPriorityUpdate(now, threshold);
+        
+        if (!tasksToUpdate.isEmpty()) {
+            int updatedCount = 0;
+            for (Task task : tasksToUpdate) {
+                task.setPriority(TaskPriority.ALTA);
+                taskRepository.save(task);
+                updatedCount++;
+
+                log.info("Prioridad actualizada a ALTA para la tarea {} - {} (vencimiento: {})",
+                    task.getTaskId(), task.getTitle(), task.getDueDate());
+                
+                // Notificar al usuario asignado si existe
+                if (task.getAssignedUser() != null) {
+                    notificationService.createNotification(
+                        task.getAssignedUser(),
+                        "Prioridad actualizada",
+                        "La tarea '" + task.getTitle() + "' ha sido actualizada a prioridad ALTA " +
+                        "porque vence en menos de 24 horas.",
+                        NotificationType.TASK_ASSIGNED,
+                        task.getId()
+                    );
+                }
+            }
+            log.info("Se actualizaron {} tareas con prioridad ALTA automáticamente", updatedCount);
+        }
+    }
+
+    @Transactional
+    public void checkAndUpdateTaskPriority(Task task) {
+        if (task.getDueDate() != null && 
+            task.getStatus() != TaskStatus.DONE && 
+            task.getPriority() != TaskPriority.ALTA) {
+            
+            LocalDateTime now = LocalDateTime.now();
+            LocalDateTime threshold = now.plusHours(24);
+            
+            // Verificar si la fecha de vencimiento está dentro de las próximas 24 horas
+            if (task.getDueDate().isAfter(now) && !task.getDueDate().isAfter(threshold)) {
+                task.setPriority(TaskPriority.ALTA);
+                taskRepository.save(task);
+                log.info("Prioridad actualizada a ALTA para la tarea {} - {} (vencimiento: {})",
+                    task.getTaskId(), task.getTitle(), task.getDueDate());
+            }
+        }
+    }
 
     private String generateTaskId(Project project) {
         String prefix = project.getKey(); // ej: "PROY"

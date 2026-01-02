@@ -30,7 +30,7 @@ public class AppController {
     private final com.taskmanager.application.service.UserService userService;
     private final com.taskmanager.application.service.JoinRequestService joinRequestService;
 
-    // --- Company ---
+    //cmppoañias
     @PostMapping("/companies")
     public ResponseEntity<Company> createCompany(@jakarta.validation.Valid @RequestBody CreateCompanyRequest request) {
         return ResponseEntity.ok(companyService.createCompany(request));
@@ -70,7 +70,7 @@ public class AppController {
         return ResponseEntity.ok(companyService.getById(id));
     }
 
-    // --- Projects ---
+    // --- proyectos ---
     @PostMapping("/projects")
     public ResponseEntity<Project> createProject(@jakarta.validation.Valid @RequestBody CreateProjectRequest request) {
         return ResponseEntity.ok(projectService.createProject(request));
@@ -81,7 +81,7 @@ public class AppController {
         return ResponseEntity.ok(projectService.getProjectsByCompany(companyId));
     }
 
-    // --- Tasks ---
+    // --- tareas ---
     @PostMapping("/tasks")
     public ResponseEntity<TaskResponse> createTask(@Valid @RequestBody CreateTaskRequest request) {//recibimos un json lo validamos, luego lo convertimos en un objet request
         TaskResponse response = taskService.createTask(request);
@@ -98,7 +98,7 @@ public class AppController {
         return ResponseEntity.ok(tasks);
     }
 
-    // Obtener tareas de un proyecto específico (endpoint alternativo)
+    // Obtener tareas de un proyecto específico
     @GetMapping("/projects/{projectId}/tasks")
     public ResponseEntity<List<TaskResponse>> getTasksByProject(@PathVariable Long projectId) {
         return ResponseEntity.ok(taskService.getTasksByProject(projectId));
@@ -110,7 +110,7 @@ public class AppController {
         return ResponseEntity.ok(taskService.getTaskById(id));
     }
 
-    // Actualizar status de tarea (drag and drop)
+    // Actualizar status de tarea
     @PatchMapping("/tasks/{taskId}/status")
     public ResponseEntity<TaskResponse> updateTaskStatus(
             @PathVariable Long taskId, 
@@ -140,7 +140,7 @@ public class AppController {
         return ResponseEntity.noContent().build();
     }
 
-    // --- Users/Members ---
+    //usuarios o miembros
     @GetMapping("/companies/{companyId}/members")
     public ResponseEntity<List<com.taskmanager.application.dto.response.UserResponse>> getMembers(@PathVariable Long companyId) {
         return ResponseEntity.ok(userService.getMembersByCompany(companyId));
